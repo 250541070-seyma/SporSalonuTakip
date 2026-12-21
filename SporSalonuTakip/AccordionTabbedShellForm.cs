@@ -5,7 +5,9 @@ using DevExpress.XtraBars.Navigation;
 using DevExpress.XtraBars.Ribbon;
 using Microsoft.Extensions.DependencyInjection;
 using System;
+using System.Drawing;
 using System.Linq;
+using System.Windows.Forms;
 
 namespace SporSalonuTakip
 {
@@ -15,6 +17,7 @@ namespace SporSalonuTakip
         {
             InitializeComponent();
         }
+
         public AccordionTabbedShellForm(IServiceProvider serviceProvider) : this()
         {
             Services = serviceProvider;
@@ -24,16 +27,27 @@ namespace SporSalonuTakip
 
         void InitNavigationItems()
         {
-            donutChartViewAccordionElement.Tag = typeof(Views.DonutChartView);
-            barChartViewAccordionElement.Tag = typeof(Views.BarChartView);
-            areaStackedChartViewAccordionElement.Tag = typeof(Views.AreaStackedChartView);
+            Text = "Spor Salonu & Üye Takip Sistemi";
 
-            navigationAccordion.SelectElement(navigationAccordion.Elements[0].Elements[0]);
+            var anaGrup = navigationAccordion.Elements[0];
+            anaGrup.Text = "Menü";
+            anaGrup.Expanded = true;
+            anaGrup.Elements.Clear();
+
+            var ozetItem = new AccordionControlElement
+            {
+                Style = ElementStyle.Item,
+                Text = "Özet Paneli",
+                Tag = typeof(Views.OzetView)
+            };
+            anaGrup.Elements.Add(ozetItem);
+
+            navigationAccordion.SelectElement(ozetItem);
         }
 
         void OnSelectedAccordionElementChanged(object sender, SelectedElementChangedEventArgs e)
         {
-            if (e.Element.Tag is not Type viewType)
+            if (e.Element?.Tag is not Type viewType)
             {
                 return;
             }
@@ -41,38 +55,41 @@ namespace SporSalonuTakip
                 x => x.Control.GetType() == viewType,
                 () => (Control)Services.GetRequiredService(viewType));
         }
+
         public IServiceProvider Services { get; private set; } = null!;
 
         void InitAccentColors()
         {
             SkinHelper.InitTrackWindowsAppMode(bciTrackWindowsAppMode);
             bciTrackWindowsAppMode.SuperTip = new SuperToolTip();
-            bciTrackWindowsAppMode.SuperTip.Items.Add("This setting is available for WXI, Basic, and Bezier skins.");
+            bciTrackWindowsAppMode.SuperTip.Items.Add("Bu ayar WXI, Basic ve Bezier temalarında kullanılabilir.");
             bciTrackWindowsAppMode.SuperTip.Items[0].Appearance.FontStyleDelta = FontStyle.Bold;
             SkinHelper.InitResetToOriginalPalette(bciOriginalPalette);
             SkinHelper.InitTrackWindowsAccentColor(bciTrackWindowsAccentColor);
             SkinHelper.InitCustomAccentColor(Ribbon.Manager, bbiCustomColors);
             bbiCustomColors.SuperTip = new SuperToolTip();
-            bbiCustomColors.SuperTip.Items.Add("Custom Accent Color.");
+            bbiCustomColors.SuperTip.Items.Add("Özel vurgu rengi.");
             bbiCustomColors.SuperTip.Items[0].Appearance.FontStyleDelta = FontStyle.Bold;
             SkinHelper.InitCustomAccentColor2(Ribbon.Manager, bbiCustomColors2);
             bbiCustomColors2.SuperTip = new SuperToolTip();
-            bbiCustomColors2.SuperTip.Items.Add("Custom Accent Color 2.");
+            bbiCustomColors2.SuperTip.Items.Add("İkinci özel vurgu rengi.");
             bbiCustomColors2.SuperTip.Items[0].Appearance.FontStyleDelta = FontStyle.Bold;
         }
 
         void tabbedView1_DocumentActivated(object sender, DevExpress.XtraBars.Docking2010.Views.DocumentEventArgs e)
         {
-            AccordionControlElement element = navigationAccordion.Elements[0].Elements
-                 .First(x => (Type)x.Tag == e.Document.Control.GetType());
-            navigationAccordion.SelectedElement = element;
+            var element = navigationAccordion.Elements[0].Elements
+                .FirstOrDefault(x => x.Tag is Type t && t == e.Document.Control.GetType());
+            if (element != null)
+                navigationAccordion.SelectedElement = element;
         }
 
         void tabbedView1_DocumentAdded(object sender, DevExpress.XtraBars.Docking2010.Views.DocumentEventArgs e)
         {
-            AccordionControlElement element = navigationAccordion.Elements[0].Elements
-                .First(x => (Type)x.Tag == e.Document.Control.GetType());
-            e.Document.Caption = element.Text;
+            var element = navigationAccordion.Elements[0].Elements
+                .FirstOrDefault(x => x.Tag is Type t && t == e.Document.Control.GetType());
+            if (element != null)
+                e.Document.Caption = element.Text;
         }
     }
 }
