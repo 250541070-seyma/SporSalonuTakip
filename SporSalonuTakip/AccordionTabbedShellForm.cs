@@ -25,33 +25,39 @@ namespace SporSalonuTakip
             InitAccentColors();
         }
 
-        void InitNavigationItems()
-        {
-            Text = "Spor Salonu & Üye Takip Sistemi";
+            void InitNavigationItems()
+     {
+         Text = "Spor Salonu & Üye Takip Sistemi";
+            WindowState = FormWindowState.Maximized;
+
 
             var anaGrup = navigationAccordion.Elements[0];
-            anaGrup.Text = "Menü";
-            anaGrup.Expanded = true;
-            anaGrup.Elements.Clear();
+         anaGrup.Text = "Menü";
+         anaGrup.Expanded = true;
+         anaGrup.Elements.Clear();
 
-            var ozetItem = MenuOgesiOlustur("Özet Paneli", typeof(Views.OzetView));
-            anaGrup.Elements.Add(ozetItem);
-            anaGrup.Elements.Add(MenuOgesiOlustur("Üyeler", typeof(Views.UyelerView)));
-            anaGrup.Elements.Add(MenuOgesiOlustur("Antrenörler", typeof(Views.AntrenorlerView)));
-            anaGrup.Elements.Add(MenuOgesiOlustur("Üyelik Paketleri", typeof(Views.PaketlerView)));
+         var ozetItem = MenuOgesiOlustur("Özet Paneli", typeof(Views.OzetView));
+         anaGrup.Elements.Add(ozetItem);
+         anaGrup.Elements.Add(MenuOgesiOlustur("Üyeler", typeof(Views.UyelerView)));
+         anaGrup.Elements.Add(MenuOgesiOlustur("Antrenörler", typeof(Views.AntrenorlerView)));
+         anaGrup.Elements.Add(MenuOgesiOlustur("Üyelik Paketleri", typeof(Views.PaketlerView)));
+            anaGrup.Elements.Add(MenuOgesiOlustur("Ödemeler", typeof(Views.OdemelerView)));
+            anaGrup.Elements.Add(MenuOgesiOlustur("Giriş Kayıtları", typeof(Views.GirisKayitlariView)));
+            anaGrup.Elements.Add(MenuOgesiOlustur("AI Asistan", typeof(Views.AiAsistanView)));
+
 
             navigationAccordion.SelectElement(ozetItem);
-        }
+     }
 
-        private static AccordionControlElement MenuOgesiOlustur(string metin, Type viewType)
-        {
-            return new AccordionControlElement
-            {
-                Style = ElementStyle.Item,
-                Text = metin,
-                Tag = viewType
-            };
-        }
+     private static AccordionControlElement MenuOgesiOlustur(string metin, Type viewType)
+     {
+         return new AccordionControlElement
+         {
+             Style = ElementStyle.Item,
+             Text = metin,
+             Tag = viewType
+         };
+     }
 
 
         void OnSelectedAccordionElementChanged(object sender, SelectedElementChangedEventArgs e)

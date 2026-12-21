@@ -49,6 +49,9 @@ namespace SporSalonuTakip
                     services.AddTransient<Views.UyelerView>();
                     services.AddTransient<Views.AntrenorlerView>();
                     services.AddTransient<Views.PaketlerView>();
+                    services.AddTransient<Views.OdemelerView>();
+                    services.AddTransient<Views.GirisKayitlariView>();
+                    services.AddTransient<Views.AiAsistanView>();
 
 
                 });
