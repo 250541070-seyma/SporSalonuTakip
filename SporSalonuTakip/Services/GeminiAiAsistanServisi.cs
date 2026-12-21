@@ -28,7 +28,7 @@ namespace SporSalonuTakip.Services
                 ? Environment.GetEnvironmentVariable("GEMINI_API_KEY")
                 : apiKey;
             _model = string.IsNullOrWhiteSpace(model)
-                ? Environment.GetEnvironmentVariable("GEMINI_MODEL") ?? "gemini-2.5-flash"
+                ? Environment.GetEnvironmentVariable("GEMINI_MODEL") ?? "gemini-3.5-flash-lite"
                 : model;
         }
 
