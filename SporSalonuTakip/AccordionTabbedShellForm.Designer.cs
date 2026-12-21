@@ -31,12 +31,12 @@
             components = new System.ComponentModel.Container();
             ribbonControl1 = new DevExpress.XtraBars.Ribbon.RibbonControl();
             skinDropDownButtonItem1 = new DevExpress.XtraBars.SkinDropDownButtonItem();
+            skinPaletteRibbonGalleryBarItem = new DevExpress.XtraBars.SkinPaletteRibbonGalleryBarItem();
             bciOriginalPalette = new DevExpress.XtraBars.BarCheckItem();
             bciTrackWindowsAccentColor = new DevExpress.XtraBars.BarCheckItem();
             bbiCustomColors = new DevExpress.XtraBars.BarButtonItem();
             bbiCustomColors2 = new DevExpress.XtraBars.BarButtonItem();
             bciTrackWindowsAppMode = new DevExpress.XtraBars.BarCheckItem();
-            skinPaletteRibbonGalleryBarItem = new DevExpress.XtraBars.SkinPaletteRibbonGalleryBarItem();
             ribbonPageAppearance = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroupAppearance = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroupAccentColors = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -57,7 +57,7 @@
             SuspendLayout();
             // 
             // ribbonControl1
-            //
+            // 
             ribbonControl1.ApplicationButtonText = "File";
             ribbonControl1.ExpandCollapseItem.Id = 0;
             ribbonControl1.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbonControl1.ExpandCollapseItem, skinDropDownButtonItem1, skinPaletteRibbonGalleryBarItem, bciOriginalPalette, bciTrackWindowsAccentColor, bbiCustomColors, bbiCustomColors2, bciTrackWindowsAppMode });
@@ -67,15 +67,20 @@
             ribbonControl1.Name = "ribbonControl1";
             ribbonControl1.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPageAppearance });
             ribbonControl1.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2019;
-            ribbonControl1.Size = new Size(998, 201);
             ribbonControl1.ShowToolbarCustomizeItem = false;
+            ribbonControl1.Size = new Size(998, 201);
+            ribbonControl1.Toolbar.ShowCustomizeItem = false;
             // 
             // skinDropDownButtonItem1
             // 
-            skinDropDownButtonItem1.ActAsDropDown = true;
-            skinDropDownButtonItem1.ButtonStyle = DevExpress.XtraBars.BarButtonStyle.DropDown;
             skinDropDownButtonItem1.Id = 1;
             skinDropDownButtonItem1.Name = "skinDropDownButtonItem1";
+            // 
+            // skinPaletteRibbonGalleryBarItem
+            // 
+            skinPaletteRibbonGalleryBarItem.Caption = "skinPaletteRibbonGalleryBarItem";
+            skinPaletteRibbonGalleryBarItem.Id = 8;
+            skinPaletteRibbonGalleryBarItem.Name = "skinPaletteRibbonGalleryBarItem";
             // 
             // bciOriginalPalette
             // 
@@ -112,12 +117,6 @@
             bciTrackWindowsAppMode.ImageOptions.ImageUri.Uri = "arrows/stop";
             bciTrackWindowsAppMode.Name = "bciTrackWindowsAppMode";
             // 
-            // skinPaletteRibbonGalleryBarItem
-            // 
-            skinPaletteRibbonGalleryBarItem.Caption = "skinPaletteRibbonGalleryBarItem";
-            skinPaletteRibbonGalleryBarItem.Id = 8;
-            skinPaletteRibbonGalleryBarItem.Name = "skinPaletteRibbonGalleryBarItem";
-            // 
             // ribbonPageAppearance
             // 
             ribbonPageAppearance.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroupAppearance, ribbonPageGroupAccentColors });
@@ -149,24 +148,23 @@
             // navigationAccordion
             // 
             navigationAccordion.AllowItemSelection = true;
-            navigationAccordion.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
-            navigationAccordion.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { navigationAccordionViewsGroup });
             navigationAccordion.Dock = DockStyle.Left;
+            navigationAccordion.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { navigationAccordionViewsGroup });
             navigationAccordion.Location = new Point(0, 49);
             navigationAccordion.Margin = new Padding(2);
+            navigationAccordion.MinimumSize = new Size(0, 751);
             navigationAccordion.Name = "navigationAccordion";
+            navigationAccordion.ScrollBarMode = DevExpress.XtraBars.Navigation.ScrollBarMode.Hidden;
             navigationAccordion.Size = new Size(255, 751);
             navigationAccordion.TabIndex = 2;
             navigationAccordion.SelectedElementChanged += OnSelectedAccordionElementChanged;
             // 
             // navigationAccordionViewsGroup
             // 
+            navigationAccordionViewsGroup.Elements.AddRange(new DevExpress.XtraBars.Navigation.AccordionControlElement[] { donutChartViewAccordionElement, barChartViewAccordionElement, areaStackedChartViewAccordionElement });
             navigationAccordionViewsGroup.Expanded = true;
             navigationAccordionViewsGroup.Name = "navigationAccordionViewsGroup";
             navigationAccordionViewsGroup.Text = "Views";
-            navigationAccordionViewsGroup.Elements.Add(donutChartViewAccordionElement);
-            navigationAccordionViewsGroup.Elements.Add(barChartViewAccordionElement);
-            navigationAccordionViewsGroup.Elements.Add(areaStackedChartViewAccordionElement);
             // 
             // donutChartViewAccordionElement
             // 
@@ -197,9 +195,10 @@
             // roundedSkinPanel1
             // 
             roundedSkinPanel1.Dock = DockStyle.Fill;
-            roundedSkinPanel1.Location = new Point(255, 158);
+            roundedSkinPanel1.Location = new Point(255, 201);
             roundedSkinPanel1.Name = "roundedSkinPanel1";
-            roundedSkinPanel1.Size = new Size(743, 641);
+            roundedSkinPanel1.Size = new Size(743, 598);
+            roundedSkinPanel1.TabIndex = 0;
             roundedSkinPanel1.Text = "roundedSkinPanel1";
             // 
             // tabbedView1
@@ -208,7 +207,7 @@
             tabbedView1.DocumentAdded += tabbedView1_DocumentAdded;
             tabbedView1.DocumentActivated += tabbedView1_DocumentActivated;
             // 
-            // ShellForm_AccordionTabbed
+            // AccordionTabbedShellForm
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -216,7 +215,7 @@
             Controls.Add(roundedSkinPanel1);
             Controls.Add(navigationAccordion);
             Controls.Add(ribbonControl1);
-            Name = "ShellForm_AccordionTabbed";
+            Name = "AccordionTabbedShellForm";
             NavigationControl = navigationAccordion;
             NavigationControlLayoutMode = DevExpress.XtraBars.Ribbon.RibbonFormNavigationControlLayoutMode.StretchToFormTitle;
             Ribbon = ribbonControl1;

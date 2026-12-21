@@ -69,7 +69,7 @@ namespace SporSalonuTakip.Views
             var kpiPaneli = new TableLayoutPanel
             {
                 Dock = DockStyle.Top,
-                Height = 122,
+                Height = 168,
                 ColumnCount = 4,
                 RowCount = 1,
                 Padding = new Padding(0, 6, 0, 10)
@@ -131,7 +131,7 @@ namespace SporSalonuTakip.Views
                 Dock = DockStyle.Fill,
                 ColumnCount = 1,
                 RowCount = 3,
-                Padding = new Padding(12, 8, 8, 8)
+                Padding = new Padding(12, 4, 8, 4)
             };
             icTablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100f));
             icTablo.RowStyles.Add(new RowStyle(SizeType.Percent, 28f));
@@ -153,7 +153,7 @@ namespace SporSalonuTakip.Views
                 Dock = DockStyle.Fill,
                 AutoSizeMode = LabelAutoSizeMode.None
             };
-            degerLabel.Appearance.Font = new Font("Segoe UI", 19f, FontStyle.Bold);
+            degerLabel.Appearance.Font = new Font("Segoe UI", 18f, FontStyle.Bold);
             degerLabel.Appearance.ForeColor = vurguRengi;
             degerLabel.Appearance.TextOptions.VAlignment = VertAlignment.Center;
 
@@ -219,6 +219,8 @@ namespace SporSalonuTakip.Views
             _gelirGrafigi.Titles.Add(new ChartTitle { Text = "Son 6 Ay Gelir" });
 
             var gelirSerisi = new Series("Aylık Gelir", ViewType.Bar);
+            gelirSerisi.ArgumentScaleType = ScaleType.Qualitative;
+
             foreach (var nokta in aylikGelir)
             {
                 gelirSerisi.Points.Add(new SeriesPoint(nokta.Etiket, (double)nokta.Deger));

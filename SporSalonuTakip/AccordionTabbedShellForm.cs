@@ -40,6 +40,14 @@ namespace SporSalonuTakip
                 Text = "Özet Paneli",
                 Tag = typeof(Views.OzetView)
             };
+            var uyelerItem = new AccordionControlElement
+            {
+                Style = ElementStyle.Item,
+                Text = "Üyeler",
+                Tag = typeof(Views.UyelerView)
+            };
+            anaGrup.Elements.Add(uyelerItem);
+
             anaGrup.Elements.Add(ozetItem);
 
             navigationAccordion.SelectElement(ozetItem);

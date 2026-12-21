@@ -46,6 +46,8 @@ namespace SporSalonuTakip
                     services.AddSingleton<IAiAsistanServisi>(_ => new GeminiAiAsistanServisi());
 
                     services.AddTransient<Views.OzetView>();
+                    services.AddTransient<Views.UyelerView>();
+
                 });
 
             return builder;
