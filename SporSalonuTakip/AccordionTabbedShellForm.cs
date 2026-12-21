@@ -34,24 +34,25 @@ namespace SporSalonuTakip
             anaGrup.Expanded = true;
             anaGrup.Elements.Clear();
 
-            var ozetItem = new AccordionControlElement
-            {
-                Style = ElementStyle.Item,
-                Text = "Özet Paneli",
-                Tag = typeof(Views.OzetView)
-            };
-            var uyelerItem = new AccordionControlElement
-            {
-                Style = ElementStyle.Item,
-                Text = "Üyeler",
-                Tag = typeof(Views.UyelerView)
-            };
-            anaGrup.Elements.Add(uyelerItem);
-
+            var ozetItem = MenuOgesiOlustur("Özet Paneli", typeof(Views.OzetView));
             anaGrup.Elements.Add(ozetItem);
+            anaGrup.Elements.Add(MenuOgesiOlustur("Üyeler", typeof(Views.UyelerView)));
+            anaGrup.Elements.Add(MenuOgesiOlustur("Antrenörler", typeof(Views.AntrenorlerView)));
+            anaGrup.Elements.Add(MenuOgesiOlustur("Üyelik Paketleri", typeof(Views.PaketlerView)));
 
             navigationAccordion.SelectElement(ozetItem);
         }
+
+        private static AccordionControlElement MenuOgesiOlustur(string metin, Type viewType)
+        {
+            return new AccordionControlElement
+            {
+                Style = ElementStyle.Item,
+                Text = metin,
+                Tag = viewType
+            };
+        }
+
 
         void OnSelectedAccordionElementChanged(object sender, SelectedElementChangedEventArgs e)
         {
