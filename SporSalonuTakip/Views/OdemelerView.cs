@@ -102,6 +102,8 @@ namespace SporSalonuTakip.Views
             butonAkisi.Controls.Add(ButonOlustur("Yeni Ödeme", 104, (_, _) => YeniOdemeAc()));
             butonAkisi.Controls.Add(ButonOlustur("Sil", 58, (_, _) => SeciliOdemeyiSil()));
             butonAkisi.Controls.Add(ButonOlustur("Yenile", 72, (_, _) => VerileriYukle()));
+            butonAkisi.Controls.Add(ButonOlustur("PDF İndir", 92, (_, _) => PdfDisaAktar()));
+
 
             aracPaneli.Controls.Add(filtreTablosu);
             aracPaneli.Controls.Add(butonAkisi);
@@ -263,9 +265,50 @@ namespace SporSalonuTakip.Views
 
             _odemeServisi.OdemeSil(satir.Id);
             VerileriYukle();
+
+        }
+       
+        
+
+        // ▼▼▼ PdfDisaAktar() metodunu TAM BURAYA yapıştır ▼▼▼
+        private void PdfDisaAktar()
+        {
+            using var kaydetDiyalog = new SaveFileDialog
+            {
+                Title = "Ödeme Raporunu PDF Olarak Kaydet",
+                Filter = "PDF Dosyası (*.pdf)|*.pdf",
+                FileName = $"Odemeler_Raporu_{DateTime.Now:yyyyMMdd_HHmm}.pdf"
+            };
+
+            if (kaydetDiyalog.ShowDialog(FindForm()) != DialogResult.OK)
+                return;
+
+            try
+            {
+                _gridControl.ExportToPdf(kaydetDiyalog.FileName);
+                XtraMessageBox.Show(
+                    this,
+                    $"PDF raporu başarıyla kaydedildi:\n{kaydetDiyalog.FileName}",
+                    "PDF Çıktısı Hazır",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                XtraMessageBox.Show(
+                    this,
+                    $"PDF oluşturulurken hata oluştu: {ex.Message}",
+                    "Hata",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
+            }
         }
 
-        private sealed class OdemeSatir
+
+
+
+
+        internal sealed class OdemeSatir
         {
             public Odeme Odeme { get; }
             public int Id => Odeme.Id;
@@ -287,8 +330,8 @@ namespace SporSalonuTakip.Views
             }
         }
 
-        private sealed class OdemeEkleForm : XtraForm
-        {
+    internal sealed class OdemeEkleForm : XtraForm
+    {
             private readonly List<Uye> _uyeler;
 
             private LookUpEdit _uyeLookup = null!;
