@@ -170,6 +170,14 @@ namespace SporSalonuTakip.Views
 
             SutunTanimla("YontemMetni", "Ödeme Yöntemi", sira++, 120, HorzAlignment.Center);
             SutunTanimla("Aciklama", "Açıklama", sira, 260);
+            var paketTutari = SutunTanimla(nameof(OdemeSatir.PaketTutari), "Paket Tutarı", 6, 120, HorzAlignment.Far);
+            paketTutari.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            paketTutari.DisplayFormat.FormatString = "c0";
+
+            var kalanBorc = SutunTanimla(nameof(OdemeSatir.KalanBorc), "Kalan Borç", 7, 120, HorzAlignment.Far);
+            kalanBorc.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
+            kalanBorc.DisplayFormat.FormatString = "c0";
+
         }
 
         private GridColumn SutunTanimla(
@@ -179,6 +187,7 @@ namespace SporSalonuTakip.Views
             int genislik,
             HorzAlignment hizalama = HorzAlignment.Near)
         {
+
             var sutun = new GridColumn
             {
                 FieldName = alanAdi,
@@ -192,6 +201,8 @@ namespace SporSalonuTakip.Views
             _gridView.Columns.Add(sutun);
             return sutun;
         }
+
+
 
         public void VerileriYukle()
         {
@@ -219,11 +230,18 @@ namespace SporSalonuTakip.Views
                     .ToList();
             }
 
-            var satirlar = odemeler.Select(o => new OdemeSatir(o)).ToList();
+            var toplamOdenenByUye = odemeler
+     .GroupBy(o => o.UyeId)
+     .ToDictionary(g => g.Key, g => g.Sum(x => x.Tutar));
+
+            var satirlar = odemeler
+                .Select(o => new OdemeSatir(o, toplamOdenenByUye.GetValueOrDefault(o.UyeId, 0)))
+                .ToList();
+
             _gridControl.DataSource = satirlar;
 
             var toplam = satirlar.Sum(s => s.Tutar);
-            _altBilgiLabel.Text = $"Gösterilen: {satirlar.Count} ödeme  |  Toplam Tutar: {toplam.ToString("C0", _trKultur)}";
+            _altBilgiLabel.Text = $"Gösterilen: {satirlar.Count} ödeme | Toplam Tutar: {toplam:c0}";
         }
 
         private void YeniOdemeAc()
@@ -308,14 +326,24 @@ namespace SporSalonuTakip.Views
 
 
 
+
         internal sealed class OdemeSatir
         {
             public Odeme Odeme { get; }
+            public decimal ToplamOdenen { get; }
+
             public int Id => Odeme.Id;
             public string UyeAdi => Odeme.Uye?.AdSoyad ?? "-";
             public decimal Tutar => Odeme.Tutar;
             public DateTime OdemeTarihi => Odeme.OdemeTarihi;
             public string Aciklama => Odeme.Aciklama;
+
+            // Yeni: Paket tutarı ve kalan borç hesabı
+            public decimal PaketTutari => Odeme.Uye?.UyelikPaketi?.Ucret ?? 0m;
+
+
+            public decimal KalanBorc => Math.Max(0m, PaketTutari - ToplamOdenen);
+
             public string YontemMetni => Odeme.Yontem switch
             {
                 OdemeYontemi.Nakit => "Nakit",
@@ -324,13 +352,14 @@ namespace SporSalonuTakip.Views
                 _ => Odeme.Yontem.ToString()
             };
 
-            public OdemeSatir(Odeme odeme)
+            public OdemeSatir(Odeme odeme, decimal toplamOdenen)
             {
                 Odeme = odeme;
+                ToplamOdenen = toplamOdenen;
             }
         }
 
-    internal sealed class OdemeEkleForm : XtraForm
+        internal sealed class OdemeEkleForm : XtraForm
     {
             private readonly List<Uye> _uyeler;
 

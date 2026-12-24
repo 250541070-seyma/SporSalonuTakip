@@ -25,6 +25,7 @@ namespace SporSalonuTakip.Services
             return _context.Odemeler
                 .AsNoTracking()
                 .Include(o => o.Uye)
+                .ThenInclude(u => u.UyelikPaketi)
                 .OrderByDescending(o => o.OdemeTarihi)
                 .ToList();
         }
