@@ -1,53 +1,56 @@
 # SporSalonuTakip
 
-Spor salonları için üye, antrenör, üyelik paketi, giriş-çıkış ve ödeme/borç süreçlerini tek masaüstü arayüzde yöneten uygulama.  
-**Fırat Üniversitesi — YMH 219 Nesne Tabanlı Programlama Dönem Projesi (Şeyma Nur Katar — 250541070)**
+Spor salonları için üye, antrenör, paket, giriş-çıkış ve ödeme takip uygulaması.
+
+YMH 219 Nesne Tabanlı Programlama dersi dönem projesi.
 
 ## Özellikler
 
-- **Özet Paneli (Dashboard):** Tek `AccordionTabbedShell` ana kabuğu üzerinden tüm modüllere erişim ve özet göstergeler
-- **Üye ve Antrenör Yönetimi:** Ekleme, listeleme, güncelleme, silme, aktiflik durumu ve üye–antrenör / üye–paket ilişkilendirme
-- **Üyelik Paketleri (`PaketlerView.cs`):** Süre (gün), ücret, açıklama ve aktiflik bilgili paket tanımlama
-- **Giriş–Çıkış Kayıtları:** Üyelerin salon ziyaretlerinin tarih damgasıyla kaydı
-- **Ödeme ve Borç Takibi:** Nakit, Kredi Kartı ve Havale/EFT tahsilatları; otomatik **Paket Tutarı** ve **Kalan Borç** hesabı
-- **PDF Rapor Çıktısı:** Ödeme hareketlerinin tek tıkla PDF tablosu (`Odemeler_Raporu_*.pdf`) olarak dışa aktarılması
-- **Yapay Zeka Asistanı:** Google Gemini REST API üzerinden yönetici sorularına uygulama içi yanıt desteği
+- Üye ve antrenör ekleme, güncelleme, silme ve listeleme
+- Süre ve ücret bilgili üyelik paketi tanımlama
+- Günlük giriş-çıkış kayıtlarını takip etme
+- Ödeme alma ve kalan borç hesaplama
+- Ödeme listesini PDF olarak kaydetme
+- Yapay zekâ asistanı ile uygulama içi soru-yanıt
+- Hatalı işlemlerde anlaşılır uyarı mesajları
 
 ## Kullanılan Teknolojiler
 
 | Teknoloji | Kullanım Amacı |
 | :--- | :--- |
-| C# / .NET (`net10.0-windows`), WinForms | Masaüstü uygulama çatısı ve OOP altyapısı (Visual Studio 2026) |
-| DevExpress WinForms (`v26.2.3.0`) | `AccordionTabbedShell`, `GridControl`, `XtraMessageBox` ve PDF dışa aktarım *(değerlendirme sürümü)* |
-| SQLite (`sporsalonu.db`) + Entity Framework Core | Yerel ilişkisel veritabanı, `DbContext`, `.Include()` / `.ThenInclude()` sorguları |
-| Google Gemini REST API | `GeminiAiAsistanServisi.cs` ile `x-goog-api-key` başlığı üzerinden HTTPS istekleri |
+| C#, .NET 10, WinForms | Masaüstü uygulaması |
+| DevExpress WinForms 26.2 | Arayüz bileşenleri ve PDF çıktısı |
+| Entity Framework Core, SQLite | Yerel veritabanı (`sporsalonu.db`) |
+| Google Gemini API | Yapay zekâ asistanı |
 
-## Katmanlı Yapı ve OOP
+## Proje Yapısı
 
-| Klasör | İçerik |
+| Klasör | Görevi |
 | :--- | :--- |
-| `Core/` | `BaseEntity` ve varlık sınıfları (`UyelikPaketi`, `Uye`, `Antrenor`, `Odeme`, `GirisKaydi`) |
-| `Data/` | `SporSalonuDbContext.cs`, `GenericRepository.cs`, `SeedData.cs` |
-| `Services/` | `UyeServisi.cs`, `OdemeServisi.cs`, `RaporServisi.cs`, `GeminiAiAsistanServisi.cs` |
-| `Views/` | `AccordionTabbedShell` ana formu, `PaketlerView.cs` ve diğer modül görünümleri |
+| `Core/` | Temel varlık sınıfları (`BaseEntity`, `Uye`, `Antrenor`, `UyelikPaketi`, `Odeme`, `GirisKaydi`) |
+| `Data/` | Veritabanı bağlantısı, repository ve örnek veriler |
+| `Services/` | İş kuralları, PDF raporlama ve AI bağlantısı |
+| `Views/` | Uygulama ekranları |
 
-- **Soyutlama ve Kalıtım:** `UyelikPaketi`, `Uye`, `Antrenor`, `Odeme` ve `GirisKaydi` sınıfları soyut `BaseEntity` sınıfından türer (`Id`, `OlusturulmaTarihi`).
-- **Generic Yapı ve Çok Biçimlilik:** `GenericRepository<T> where T : BaseEntity` tüm varlık türleri için ortak CRUD işlemlerini yeniden kullanılabilir şekilde yürütür.
-- **Kapsülleme:** API anahtarı `GeminiAiAsistanServisi.cs` içinde `private readonly string?` alanında tutulur ve dışarıya yalnızca `YapilandirildiMi` özelliği açılır.
-- **Hata Yönetimi:** Veritabanı kayıtları ve API istekleri `try/catch` bloklarıyla yakalanır, kullanıcıya `XtraMessageBox` ile bilgi verilir.
+## Nesne Tabanlı Programlama
+
+- **Soyutlama ve kalıtım:** Varlık sınıfları `BaseEntity` sınıfından türer.
+- **Generic yapı:** `GenericRepository<T>` ile ortak CRUD işlemleri tek sınıfta toplanır.
+- **Kapsülleme:** API anahtarı `GeminiAiAsistanServisi` içinde gizli tutulur.
+- **Hata yönetimi:** Veritabanı ve API işlemleri `try/catch` ile korunur.
 
 ## Çalıştırma
 
-1. `SporSalonuTakip.slnx` dosyasını **Visual Studio 2026** ile açın (.NET 10 Windows SDK ve DevExpress WinForms kurulu olmalıdır).
-2. Projeyi **Release** veya **Debug** modunda derleyip başlatın (`F5`).
-3. İlk açılışta `sporsalonu.db` veritabanı ve `SeedData.cs` örnek kayıtları otomatik oluşturulur.
+1. `SporSalonuTakip.slnx` dosyasını Visual Studio 2026 ile açın.
+2. Projeyi derleyip çalıştırın (`F5`).
+3. Veritabanı ve örnek kayıtlar ilk açılışta otomatik oluşur.
 
-> **PDF Çıktısı Notu:** PDF dışa aktarım DevExpress `v26.2.3.0` deneme sürümüyle üretildiğinden çıktılarda değerlendirme (evaluation) filigranı yer almaktadır.
+*Gereksinimler: .NET 10 Windows SDK ve DevExpress WinForms kurulu olmalıdır.*
 
-## Güvenlik (API Anahtarı)
+## Yapay Zekâ Anahtarı
 
-Gemini API anahtarı kaynak koda sabit olarak yazılmamış ve bu depoya yüklenmemiştir. Anahtar yerel ortam değişkeni / yapılandırma üzerinden okunur; anahtar tanımlanmadan da tüm salon yönetim modülleri çalışmaya devam eder.
+Gemini API anahtarı kodda ve bu depoda yer almaz; yerel ortam ayarlarından okunur. Anahtar girilmeden de diğer tüm modüller çalışır.
 
-## Yapay Zeka Kullanım Beyanı
+## Not
 
-Geliştirme ve hata ayıklama sürecinde üretken yapay zeka araçlarından destek alınmış; uygulama içinde ise Google Gemini API tabanlı asistan modülü entegre edilmiştir. Tüm nihai kod ve testler incelenip doğrulanarak teslim edilmiştir.
+Proje yapay zekâ desteğiyle geliştirilmiş, tüm kodlar incelenip test edilmiştir.
